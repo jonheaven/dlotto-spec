@@ -24,7 +24,7 @@ The prize DOGE is paid to the round's `operator` address inside the ticket trans
 
 ## Why the ticket was an inscription
 
-The aim was self-custody, as close to trustless as the chain allows. A coin you hold can be transferred without the house. The indexer learns the payee by reading the UTXO set, the same way it learns who owns any other Doginal. Burning that coin to `OP_RETURN` is a public retirement, and the league was going to count those burns.
+The aim was self-custody, as close to trustless as the chain allows. A coin you hold can be gifted or sold without the house. The indexer learns the payee by reading the UTXO set, the same way it learns who owns any other Doginal. Hand someone the ticket and the prize follows the coin. Burning that coin to `OP_RETURN` is a public retirement, and the league was going to count those burns.
 
 That ownership is real. It is ownership of the claim. It is not ownership of the prize. The DOGE still sits on the operator's key until that key signs. Two honest indexers will agree on the holder. They cannot force the send.
 
@@ -58,9 +58,11 @@ Left where nowon had them:
 
 If the indexer is what recomputes the draw, and the operator is who sends the DOGE, what is the self-custodied ticket for?
 
-It is for a claim that moves before the draw. Sell the inscription and the payee moves with it. The house cannot quietly pay the original buyer after that sale. That is a real feature. It is not what makes the prize trustless.
+It is for a claim someone can gift or sell before the draw. The payee moves with the coin, and the house cannot quietly pay the original buyer after that. That feature is real. It does not make the prize trustless, and it only earns its UTXO if people actually pass tickets around.
 
-Without that sale, the ticket output has one life: sit in the wallet as 0.001 DOGE of postage until someone remembers to burn it. Wallets that do not burn fill up with dead tickets. The burn league was the incentive to clean them up, which means the draft mints objects so that a later `OP_RETURN` can destroy them. The `OP_RETURN` was already the right tool. It belongs on the entry, not on the cleanup.
+They were not going to. A ÐLotto ticket is a pick-set for one round that ends in an hour or a week. Nobody was going to list it, gift it, or build a market in it. The transfer story was a reason we liked, not a thing players were going to do. Once that is admitted, the inscription is a postage output with no second life.
+
+That output then sits in the wallet as 0.001 DOGE until someone remembers to burn it. Wallets that do not burn fill up with dead tickets. The burn league was the incentive to clean them up, which means the draft mints objects so that a later `OP_RETURN` can destroy them. The `OP_RETURN` was already the right tool. It belongs on the entry, not on the cleanup.
 
 The indexer is not the custodian in either design. A correct indexer only folds the chain. The inscription does not remove that fold. It adds a UTXO the fold has to follow. The `OP_RETURN` is the same fold with nothing left in the wallet.
 
@@ -119,7 +121,7 @@ nowon's ceiling exists so a pot cannot grow past the cost of influencing the see
 ### What we do not do
 
 - We do not inscribe the entry. A Doginal minted after the fact can be a receipt or a collectible. It is not the ticket, and holding it does not change the payee.
-- We do not pay "the current holder." There is no ticket output to hold. The payee is the buying key.
+- We do not pay "the current holder." There is no ticket output to gift or sell. That market was the reason to mint one, and it was not going to exist. The payee is the buying key.
 - We do not score Burners League by minting tickets and asking people to burn them. That was the junk drawer. A league can come back as its own object later. It is not part of buying a ticket.
 - We do not keep a JSON inscription path beside the `OP_RETURN` for compatibility. Nothing here has a public userbase on the inscription draft. When the fold happens, the draft's wire is replaced.
 
