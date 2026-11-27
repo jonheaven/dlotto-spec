@@ -1,6 +1,6 @@
 # ÐLotto — how this design was chosen
 
-**Status:** Decision record for the next draft. [spec.md](spec.md) is still the 0.1 inscription text, and dogex follows that file until this record is folded into it. This file does not add a second protocol.
+**Status:** Decision record. The fold is [spec.md](spec.md) version 1, activation block 6,475,316. Dogex follows that file. This record is why. A Wesolowski delay proof is not in version 1: the public 60-hash seed is the whole draw, so a missing prover cannot forfeit a ticket or become a second code path.
 
 **Credit:** The carrier and the seed below come from nowon ([@UsaRandom](https://x.com/UsaRandom)). nowon wrote them up as VLOT, a raffle whose entries are `OP_RETURN`s and whose seed is a window of Dogecoin AuxPoW hashes delayed by a verifiable delay function. We kept ÐLotto's game and its DOGE, and we took those two mechanisms.
 
