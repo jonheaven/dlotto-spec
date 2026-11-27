@@ -2,6 +2,8 @@
 
 **Canonical public spec:** [github.com/jonheaven/dlotto-spec](https://github.com/jonheaven/dlotto-spec) — MIT. This folder is the studio working copy. The private `dogenals` repo stays private.
 
+**Current draft vs next design.** [spec.md](spec.md) is the 0.1 inscription draft the indexer follows. [DECISIONS.md](DECISIONS.md) is how that draft was weighed against nowon's VLOT notes, and how the next design works.
+
 **Status:** Launch draft  
 **Protocol identifier:** `p: "Ð:LOTTO"`  
 **Pillar:** DogeTokens (prize pooling) / Cross-pillar (uses OP_RETURN DogeTags for signals)
@@ -77,7 +79,8 @@ All variants use the closest signature mechanic.
 
 | File | Contents |
 | --- | --- |
-| [spec.md](spec.md) | Normative specification — all rules, algorithms, and indexer requirements |
+| [spec.md](spec.md) | Normative specification for the 0.1 inscription draft — all rules, algorithms, and indexer requirements |
+| [DECISIONS.md](DECISIONS.md) | Why the next draft drops inscription tickets, and the carrier and seed it takes from nowon (@UsaRandom) |
 | [schemas/](schemas/) | JSON Schemas for each operation |
 | [vectors/conformance.json](vectors/conformance.json) | Structural vectors. Pass vectors are also checked for pick count, price, and draw derivation |
 | [vectors/semantic.json](vectors/semantic.json) | Cases a shape schema accepts and the rules reject, including a 7-pick 69420 ticket |

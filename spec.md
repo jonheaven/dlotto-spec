@@ -5,7 +5,8 @@
 **Version:** 0.1  
 **Status:** Launch draft  
 **Activation:** Genesis Block 6,142,069  
-**Authors:** Doginals Community
+**Authors:** Doginals Community  
+**Next design:** [DECISIONS.md](DECISIONS.md) records the carrier and the seed we are moving to, and credits nowon (@UsaRandom) for both. This file is still the 0.1 inscription draft. Dogex follows this file until that record is folded in.
 
 ---
 
