@@ -1,0 +1,8 @@
+{
+  "p": "Ð:LOTTO",
+  "op": "draw",
+  "round_id": "f00dcafef00dcafef00dcafef00dcafef00dcafef00dcafef00dcafef00dcafei0",
+  "draw_block": 1030,
+  "drawn_picks": [5, 7, 13, 30, 35, 41, 52],
+  "block_hash": "1a91e3dace36e2be3bf030a65679fe821aa1d6ef92e7c9902eb318182c355691"
+}

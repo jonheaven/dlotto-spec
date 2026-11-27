@@ -1,0 +1,16 @@
+{
+  "p": "Ð:LOTTO",
+  "op": "launch",
+  "game": "dmoon",
+  "ticket_price": 100000000,
+  "tip_pct": 5,
+  "prize_pct": 95,
+  "draw_block_offset": 43200,
+  "operator": "DLottoOperatorAddr1234567890abcde",
+  "tip_address": "DLottoDevTipAddr1234567890abcdefg",
+  "rollover_pct": 25,
+  "max_tickets": 10000,
+  "main_event": true,
+  "host": "dogecoin.games",
+  "description": "ÐMOON monthly — 13 of 28"
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jonheaven/dogenals/spec/protocols/dlotto/schemas/launch.json",
+  "title": "ÐLotto launch operation",
+  "description": "Opens a new lotto round and locks all parameters permanently. round_id = this inscription's ID.",
+  "type": "object",
+  "required": ["p", "op", "game", "ticket_price", "tip_pct", "prize_pct", "draw_block_offset", "operator"],
+  "additionalProperties": true,
+  "properties": {
+    "p": { "const": "Ð:LOTTO" },
+    "op": { "const": "launch" },
+    "game": {
+      "type": "string",
+      "enum": ["69420", "dogemax", "dmoon", "custom"],
+      "description": "Game variant; custom requires grid_size and pick_count. dmoon = monthly 13 of 28."
+    },
+    "ticket_price": {
+      "type": "integer",
+      "minimum": 100000000,
+      "description": "Price per ticket in koinu (minimum 1 DOGE)"
+    },
+    "tip_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Percentage of ticket_price routed to tip_address (0–10)"
+    },
+    "prize_pct": {
+      "type": "integer",
+      "minimum": 90,
+      "maximum": 100,
+      "description": "Percentage of ticket_price routed to prize pool; tip_pct + prize_pct must equal 100"
+    },
+    "draw_block_offset": {
+      "type": "integer",
+      "minimum": 30,
+      "description": "Blocks after launch before draw is valid. Min 30 (~half-hour); 60 ≈ hourly"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 26,
+      "maxLength": 62,
+      "description": "Prize pool holding address (valid Dogecoin address)"
+    },
+    "tip_address": {
+      "type": "string",
+      "minLength": 26,
+      "maxLength": 62,
+      "description": "Recipient of tip_pct; defaults to operator if omitted"
+    },
+    "unclaimed_address": {
+      "type": "string",
+      "minLength": 26,
+      "maxLength": 62,
+      "description": "Published label only. A missing claim does not send the prize here. Unknown holders stay reserved for the winning ticket. Unwon pots and burned winners roll to the next round of the same lotto (spec §12.10)."
+    },
+    "rollover_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 80,
+      "description": "Percentage of the prize share that rolls to the next round of the same lotto (spec §12.10). It is not sent to the house."
+    },
+    "max_tickets": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Maximum valid tickets for this round (FCFS by inscription number)"
+    },
+    "grid_size": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "Required when game is 'custom'; upper bound of pick range [1, grid_size]"
+    },
+    "pick_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Required when game is 'custom'; number of picks per ticket"
+    },
+    "reputation_gate": {
+      "type": "string",
+      "enum": ["none", "bronze", "silver", "gold", "platinum"],
+      "description": "Optional Ð𝕏 tier required to purchase tickets"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Human-readable round name or description"
+    },
+    "metadata_inscription_id": {
+      "type": "string",
+      "description": "Optional ÐMS metadata inscription ID"
+    }
+  }
+}

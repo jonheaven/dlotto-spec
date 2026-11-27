@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jonheaven/dogenals/spec/protocols/dlotto/schemas/draw.json",
+  "title": "ÐLotto draw operation",
+  "description": "Inscribes drawn picks after draw_block is confirmed. Anyone may inscribe; indexers accept the first valid draw. drawn_picks must match the deterministic algorithm output.",
+  "type": "object",
+  "required": ["p", "op", "round_id", "draw_block", "drawn_picks", "block_hash"],
+  "additionalProperties": true,
+  "properties": {
+    "p": { "const": "Ð:LOTTO" },
+    "op": { "const": "draw" },
+    "round_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}i[0-9]+$",
+      "description": "Inscription ID of the launch operation"
+    },
+    "draw_block": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Block height used to derive drawn picks. It equals launch_block + draw_block_offset. Any other height is rejected."
+    },
+    "drawn_picks": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1,
+      "description": "Sorted drawn numbers derived from block_hash. Indexers re-derive and validate independently."
+    },
+    "block_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Block hash of draw_block (64 lowercase hex chars)"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "scope": "Model fixtures for the undeployed command.dog host payout rules first recorded at PR 1 commit 3664dc02. check_dlotto.py recomputes these JSON cases in Python. It does not execute command.dog Rust, the HTTP handler, or the payout worker, and it does not close a cross-process double-insert. A local ledger row is not an exactly-once payment. Not a chain winner proof. Not a security sign-off. Commit 1fa2905a reported an API lib typecheck, 20 settlement tests, and 2 HTTP tests with a sanitized dependency. Independent review then found a cross-process double-insert payout and loss of the newest 50 backlog rows. That repair is in progress and the host is undeployed.",
+  "statuses": ["signed", "broadcast", "confirmed", "reorg", "review"],
+  "persist_signed_transaction_before_broadcast": true,
+  "payout_key_equals_operator": true,
+  "alreadyPaid_requires_core_confirmations": 1,
+  "payee": "current_holder_at_draw_finality",
+  "claim_required": false,
+  "claim_redirects_payment": false,
+  "mint_owner_is_payee": false,
+  "draw_finality_confirmations_default": 6,
+  "unknown_or_invalid_holder": "reserve_for_ticket",
+  "burned_winner": "roll_to_next_same_series",
+  "unwon_pot": "roll_to_next_same_series",
+  "held_prize_expires": false,
+  "house_receives_rollover": false,
+  "admin_can_retarget": false,
+  "next_round_missing": "carry_until_launch",
+  "cases": [
+    {
+      "id": "broadcast-unconfirmed",
+      "expect": "pass",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "broadcast",
+      "confirmations": 0,
+      "alreadyPaid": false,
+      "amount_koinu": 152000000,
+      "amount_doge": "1.52"
+    },
+    {
+      "id": "confirmed-one",
+      "expect": "pass",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "confirmed",
+      "confirmations": 1,
+      "alreadyPaid": true,
+      "amount_koinu": 1,
+      "amount_doge": "0.00000001"
+    },
+    {
+      "id": "one-conf-not-marked-paid",
+      "expect": "pass",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "review",
+      "confirmations": 1,
+      "alreadyPaid": false,
+      "amount_koinu": 100000000,
+      "amount_doge": "1.0"
+    },
+    {
+      "id": "already-paid-without-confirmation",
+      "expect": "fail",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "broadcast",
+      "confirmations": 0,
+      "alreadyPaid": true,
+      "amount_koinu": 100000000,
+      "amount_doge": "1"
+    },
+    {
+      "id": "amount-doge-must-be-string",
+      "expect": "fail",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "signed",
+      "confirmations": 0,
+      "alreadyPaid": false,
+      "amount_koinu": 152000000,
+      "amount_doge": 1.52
+    },
+    {
+      "id": "inexact-decimal",
+      "expect": "fail",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "signed",
+      "confirmations": 0,
+      "alreadyPaid": false,
+      "amount_koinu": 152000000,
+      "amount_doge": "1.52000001"
+    },
+    {
+      "id": "payout-key-must-equal-operator",
+      "expect": "fail",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "D5kTEGxmas71USKAcAaJptKjq8NJc6EK8C",
+      "status": "signed",
+      "confirmations": 0,
+      "alreadyPaid": false,
+      "amount_koinu": 100000000,
+      "amount_doge": "1"
+    },
+    {
+      "id": "unknown-status",
+      "expect": "fail",
+      "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "payout_key": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE",
+      "status": "paid",
+      "confirmations": 1,
+      "alreadyPaid": true,
+      "amount_koinu": 100000000,
+      "amount_doge": "1"
+    }
+  ]
+}

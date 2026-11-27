@@ -1,0 +1,14 @@
+{
+  "p": "Ð:LOTTO",
+  "op": "launch",
+  "game": "custom",
+  "ticket_price": 100000000,
+  "tip_pct": 5,
+  "prize_pct": 95,
+  "draw_block_offset": 30,
+  "grid_size": 10,
+  "pick_count": 3,
+  "operator": "DLottoOperatorAddr1234567890abcde",
+  "rollover_pct": 0,
+  "description": "ÐPUP 3 of 10"
+}

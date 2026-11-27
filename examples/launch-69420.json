@@ -1,0 +1,14 @@
+{
+  "p": "Ð:LOTTO",
+  "op": "launch",
+  "game": "69420",
+  "ticket_price": 100000000,
+  "tip_pct": 5,
+  "prize_pct": 95,
+  "draw_block_offset": 1440,
+  "operator": "DLottoOperatorAddr1234567890abcde",
+  "tip_address": "DLottoDevTipAddr1234567890abcdefg",
+  "rollover_pct": 20,
+  "max_tickets": 10000,
+  "description": "Doge 69/420 Round 1"
+}

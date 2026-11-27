@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jonheaven/dogenals/spec/protocols/dlotto/schemas/claim.json",
+  "title": "ÐLotto claim operation",
+  "description": "Optional record of the win. Accepting a claim may set indexer labels. It does not move DOGE, it is not required before payment, and it does not redirect the payee (spec §12.9). The address receiving this inscription must hold the ticket, within 43200 blocks of draw_block.",
+  "type": "object",
+  "required": ["p", "op", "round_id", "ticket_inscription_id"],
+  "additionalProperties": true,
+  "properties": {
+    "p": { "const": "Ð:LOTTO" },
+    "op": { "const": "claim" },
+    "round_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}i[0-9]+$",
+      "description": "Inscription ID of the round's launch operation"
+    },
+    "ticket_inscription_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}i[0-9]+$",
+      "description": "Inscription ID of the winning ticket. Indexer verifies this is the closest-signature ticket for the round."
+    }
+  }
+}

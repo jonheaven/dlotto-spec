@@ -1,0 +1,352 @@
+{
+  "version": "1.0",
+  "protocol": "dlotto",
+  "description": "Structural conformance vectors for \u00d0Lotto operations, plus rules on pass vectors that the executable checker enforces (pick counts, tip+prize, custom grid, Section 7 picks). Payment outputs, holders, reorgs, and payouts are not covered. Not a chain winner proof.",
+  "vectors": [
+    {
+      "id": "launch-69420-valid",
+      "description": "Valid Doge 69/420 round launch with all required fields",
+      "schema": "schemas/launch.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "69420",
+        "ticket_price": 100000000,
+        "tip_pct": 5,
+        "prize_pct": 95,
+        "draw_block_offset": 1440,
+        "operator": "DLottoOperatorAddr1234567890abcde",
+        "tip_address": "DLottoDevTipAddr1234567890abcdefg",
+        "rollover_pct": 20,
+        "max_tickets": 10000,
+        "description": "Doge 69/420 Round 1"
+      }
+    },
+    {
+      "id": "launch-dogemax-valid",
+      "description": "Valid DogeMAX round launch",
+      "schema": "schemas/launch.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "dogemax",
+        "ticket_price": 500000000,
+        "tip_pct": 3,
+        "prize_pct": 97,
+        "draw_block_offset": 2880,
+        "operator": "DLottoOperatorAddr1234567890abcde",
+        "rollover_pct": 50,
+        "description": "DogeMAX Big Jackpot Round"
+      }
+    },
+    {
+      "id": "launch-invalid-tip-too-high",
+      "description": "Invalid: tip_pct of 15 exceeds maximum of 10",
+      "schema": "schemas/launch.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "69420",
+        "ticket_price": 100000000,
+        "tip_pct": 15,
+        "prize_pct": 85,
+        "draw_block_offset": 1440,
+        "operator": "DLottoOperatorAddr1234567890abcde"
+      }
+    },
+    {
+      "id": "launch-invalid-prize-too-low",
+      "description": "Invalid: prize_pct of 85 is below minimum of 90",
+      "schema": "schemas/launch.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "dogemax",
+        "ticket_price": 100000000,
+        "tip_pct": 5,
+        "prize_pct": 85,
+        "draw_block_offset": 1440,
+        "operator": "DLottoOperatorAddr1234567890abcde"
+      }
+    },
+    {
+      "id": "launch-invalid-ticket-price-too-low",
+      "description": "Invalid: ticket_price below minimum of 100000000 koinu (1 DOGE)",
+      "schema": "schemas/launch.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "69420",
+        "ticket_price": 1000,
+        "tip_pct": 5,
+        "prize_pct": 95,
+        "draw_block_offset": 1440,
+        "operator": "DLottoOperatorAddr1234567890abcde"
+      }
+    },
+    {
+      "id": "launch-invalid-missing-operator",
+      "description": "Invalid: missing required operator field",
+      "schema": "schemas/launch.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "69420",
+        "ticket_price": 100000000,
+        "tip_pct": 5,
+        "prize_pct": 95,
+        "draw_block_offset": 1440
+      }
+    },
+    {
+      "id": "ticket-valid",
+      "description": "Valid Doge 69/420 ticket: 69 unique picks in 1..420. Count is checked by the executable suite, not by the shape schema alone.",
+      "schema": "schemas/ticket.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "ticket",
+        "game": "69420",
+        "round_id": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890i0",
+        "picks": [
+          1,
+          5,
+          12,
+          17,
+          23,
+          28,
+          34,
+          39,
+          45,
+          51,
+          56,
+          62,
+          67,
+          73,
+          78,
+          84,
+          89,
+          95,
+          100,
+          106,
+          111,
+          117,
+          122,
+          128,
+          133,
+          139,
+          144,
+          150,
+          155,
+          161,
+          166,
+          172,
+          177,
+          183,
+          188,
+          194,
+          199,
+          205,
+          210,
+          216,
+          221,
+          227,
+          232,
+          238,
+          243,
+          249,
+          254,
+          260,
+          265,
+          271,
+          276,
+          282,
+          287,
+          293,
+          298,
+          304,
+          309,
+          315,
+          320,
+          326,
+          331,
+          337,
+          342,
+          348,
+          353,
+          359,
+          364,
+          370,
+          420
+        ]
+      }
+    },
+    {
+      "id": "ticket-invalid-missing-picks",
+      "description": "Invalid: missing required picks field",
+      "schema": "schemas/ticket.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "ticket",
+        "game": "69420",
+        "round_id": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890i0"
+      }
+    },
+    {
+      "id": "draw-valid",
+      "description": "DogeMAX draw whose drawn_picks are the Section 7 output for this hash and round_id (vector dogemax-7of52). draw_block equality is checked when rules include the launch height.",
+      "schema": "schemas/draw.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "draw",
+        "round_id": "f00dcafef00dcafef00dcafef00dcafef00dcafef00dcafef00dcafef00dcafei0",
+        "draw_block": 1030,
+        "drawn_picks": [
+          5,
+          7,
+          13,
+          30,
+          35,
+          41,
+          52
+        ],
+        "block_hash": "1a91e3dace36e2be3bf030a65679fe821aa1d6ef92e7c9902eb318182c355691"
+      },
+      "rules": {
+        "grid_size": 52,
+        "pick_count": 7
+      }
+    },
+    {
+      "id": "draw-invalid-missing-block-hash",
+      "description": "Invalid: missing required block_hash field",
+      "schema": "schemas/draw.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "draw",
+        "round_id": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890i0",
+        "draw_block": 6143509,
+        "drawn_picks": [
+          7,
+          42,
+          99,
+          138,
+          201
+        ]
+      }
+    },
+    {
+      "id": "draw-invalid-bad-block-hash",
+      "description": "Invalid: block_hash is not 64 lowercase hex chars",
+      "schema": "schemas/draw.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "draw",
+        "round_id": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890i0",
+        "draw_block": 6143509,
+        "drawn_picks": [
+          7,
+          42,
+          99
+        ],
+        "block_hash": "not-a-valid-hash"
+      }
+    },
+    {
+      "id": "claim-valid",
+      "description": "Valid claim \u2014 runtime: indexer verifies inscriber holds ticket, ticket is winner, within deadline",
+      "schema": "schemas/claim.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "claim",
+        "round_id": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890i0",
+        "ticket_inscription_id": "fedcba0987654321fedcba0987654321fedcba0987654321fedcba0987654321i0"
+      }
+    },
+    {
+      "id": "burn-valid",
+      "description": "Valid burn of expired ticket \u2014 runtime: indexer verifies round settled, ticket is loser, not previously burned",
+      "schema": "schemas/burn.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "burn",
+        "ticket_inscription_id": "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdefi3"
+      }
+    },
+    {
+      "id": "launch-pup-offset-30-valid",
+      "description": "\u00d0PUP custom 3 of 10 at the minimum draw_block_offset of 30",
+      "schema": "schemas/launch.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "custom",
+        "ticket_price": 100000000,
+        "tip_pct": 5,
+        "prize_pct": 95,
+        "draw_block_offset": 30,
+        "grid_size": 10,
+        "pick_count": 3,
+        "operator": "DLottoOperatorAddr1234567890abcde"
+      }
+    },
+    {
+      "id": "launch-invalid-offset-29",
+      "description": "Invalid: draw_block_offset 29 is below the minimum of 30",
+      "schema": "schemas/launch.json",
+      "expect": "fail",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "launch",
+        "game": "custom",
+        "ticket_price": 100000000,
+        "tip_pct": 5,
+        "prize_pct": 95,
+        "draw_block_offset": 29,
+        "grid_size": 10,
+        "pick_count": 3,
+        "operator": "DLottoOperatorAddr1234567890abcde"
+      }
+    },
+    {
+      "id": "ticket-dmoon-valid",
+      "description": "Valid \u00d0MOON ticket shape. game dmoon is a legal enum value; 13 picks are required by the executable check.",
+      "schema": "schemas/ticket.json",
+      "expect": "pass",
+      "payload": {
+        "p": "\u00d0:LOTTO",
+        "op": "ticket",
+        "game": "dmoon",
+        "round_id": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890i0",
+        "picks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    }
+  ]
+}

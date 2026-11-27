@@ -1,0 +1,29 @@
+{
+  "api_flags_are_false": {
+    "burners_league_enforced": false,
+    "claim_moves_doge": false,
+    "dsig_gateway_enforced": false,
+    "hardware_premium_enforced": false,
+    "previous_round_rollover_credited": false,
+    "reputation_gate_enforced": false,
+    "unclaimed_transfer_executed": false
+  },
+  "keys": {
+    "current_holder": "DGcTmSgC9cgKW1dET4MNFLV5bCg7em2Bds",
+    "encoding": "P2PKH of HASH160(compressed secp256k1 pubkey)",
+    "mint_holder": "D5kTEGxmas71USKAcAaJptKjq8NJc6EK8C",
+    "network": "mainnet",
+    "note": "Public test scalars. Not used to sign or broadcast. Derivation scalars are not stored in this tree.",
+    "operator": "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE"
+  },
+  "not_implemented": [
+    "dsig_gateway auto-entries",
+    "dsig_price",
+    "hardware_premium / pop_gate / device_multiplier",
+    "reputation_gate",
+    "burners_league bonus entries from points",
+    "rollover credit onto a later round",
+    "unclaimed_address transfer",
+    "atomic prize payment on claim"
+  ]
+}

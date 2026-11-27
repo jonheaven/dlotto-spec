@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jonheaven/dogenals/spec/protocols/dlotto/schemas/burn.json",
+  "title": "ÐLotto burn operation",
+  "description": "Burn-point envelope for a losing ticket. The indexer checks that the ticket is not the winner and was not burned before. Whether that is legal as soon as the round leaves open (spec §5.5) or only after settled (spec §10) is unresolved (spec §13). This schema does not choose.",
+  "type": "object",
+  "required": ["p", "op", "ticket_inscription_id"],
+  "additionalProperties": true,
+  "properties": {
+    "p": { "const": "Ð:LOTTO" },
+    "op": { "const": "burn" },
+    "ticket_inscription_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}i[0-9]+$",
+      "description": "Inscription ID of the ticket to burn. The indexer checks it is not the winner and was not burned before. Drawn-versus-settled timing is unresolved (spec §13)."
+    }
+  }
+}

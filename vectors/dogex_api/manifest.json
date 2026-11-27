@@ -1,0 +1,10 @@
+{
+  "source_repo": "jonheaven/dogex",
+  "pr": "https://github.com/jonheaven/dogex/pull/25",
+  "base": "09c227042bd9a1fc94890800bae3072d451e3778",
+  "head": "e5b0c0ee06b8909e9dc8563b84b9ce803b15bc1f",
+  "included_commit": "df5879d1197afb4440d44e29cda6532227244d89",
+  "scope": "Undeployed Dogex HTTP adapter fixtures. Not a chain winner proof. Not a consensus funds-routing rule. Not an order to reindex history. drawn_picks in these files are scenario values and are not Section 7 output. Python check_dlotto.py recomputes this JSON model. It does not execute dogex or a payout.",
+  "lib_test_reported": "cargo test --lib on e5b0c0ee reported 769 passed, 0 failed, 3 ignored. The ignored tests are preexisting AuxPow deserializer and era1 body tests, not ÐLotto. 23 ÐLotto tests passed. An official isolated Dogecoin Core 1.14.9 chain regtest on that commit reported 26/26 passed for launch, payment, draw, holder transfer, claim, burn, and reorg. That regtest built, signed, and broadcast no prize transaction. This dogenals tree did not re-execute cargo or that regtest. The report is not a security sign-off and not a deployment.",
+  "scalars": "Derivation scalars from the attached fixture are not stored in this tree."
+}

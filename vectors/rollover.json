@@ -1,0 +1,253 @@
+{
+  "depth": 6,
+  "note": "Same-series rollover. Ticket-set prize_pool is not increased. incoming is assigned by this walk. No house address and no admin destination.",
+  "series_keys": [
+    {"operator": "DTest", "game": "custom", "grid_size": 10, "pick_count": 3, "expect": "DTest|pup"},
+    {"operator": " DTest ", "game": "CUSTOM", "grid_size": 10, "pick_count": 3, "expect": "DTest|pup"},
+    {"operator": "DTest", "game": "custom", "grid_size": 20, "pick_count": 4, "expect": "DTest|blaze"},
+    {"operator": "DTest", "game": "dmoon", "grid_size": 5, "pick_count": 2, "expect": "DTest|dmoon"},
+    {"operator": "DTest", "game": "x", "grid_size": 28, "pick_count": 13, "expect": "DTest|dmoon"},
+    {"operator": "DTest", "game": "dogemax", "grid_size": 1, "pick_count": 1, "expect": "DTest|dogemax"},
+    {"operator": "DTest", "game": "x", "grid_size": 52, "pick_count": 7, "expect": "DTest|dogemax"},
+    {"operator": "DTest", "game": "69420", "grid_size": 1, "pick_count": 1, "expect": "DTest|69420"},
+    {"operator": "DTest", "game": "x", "grid_size": 420, "pick_count": 69, "expect": "DTest|69420"},
+    {"operator": "DOther", "game": "custom", "grid_size": 10, "pick_count": 3, "expect": "DOther|pup"},
+    {"operator": "DTest", "game": "Custom", "grid_size": 7, "pick_count": 2, "expect": "DTest|custom:custom:7:2"},
+    {"operator": "  ", "game": "custom", "grid_size": 10, "pick_count": 3, "expect": null}
+  ],
+  "cases": [
+    {
+      "id": "unwon-no-next",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 100, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {"DTest|pup": 100},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 100, "disposition": "rolled_unwon", "next": null, "carry": 100}
+        }
+      }
+    },
+    {
+      "id": "unwon-into-next",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 100, "rollover_pct": 0},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 100, "disposition": "rolled_unwon", "next": "r2", "carry": 0},
+          "r2": {"incoming": 100, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "burned-entire-pot",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "burned", "prize_pool_koinu": 100, "rollover_pct": 20}
+      ],
+      "expect": {
+        "carry": {"DTest|pup": 100},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 100, "disposition": "rolled_burned", "next": null, "carry": 100}
+        }
+      }
+    },
+    {
+      "id": "burned-into-payable",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "burned", "prize_pool_koinu": 50, "rollover_pct": 0},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "payable", "prize_pool_koinu": 100, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 50, "disposition": "rolled_burned", "next": "r2", "carry": 0},
+          "r2": {"incoming": 50, "payable": 150, "reserve": 0, "rolled": 0, "disposition": "payable", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "held-reserves-winner-share",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "held", "prize_pool_koinu": 100, "rollover_pct": 20}
+      ],
+      "expect": {
+        "carry": {"DTest|pup": 20},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 80, "rolled": 20, "disposition": "reserved_ticket", "next": null, "carry": 20}
+        }
+      }
+    },
+    {
+      "id": "held-rollover-slice-reaches-next",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "held", "prize_pool_koinu": 100, "rollover_pct": 20},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 80, "rolled": 20, "disposition": "reserved_ticket", "next": "r2", "carry": 0},
+          "r2": {"incoming": 20, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "payable-scheduled-slice",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "payable", "prize_pool_koinu": 190, "rollover_pct": 20},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": 152, "reserve": 0, "rolled": 38, "disposition": "payable", "next": "r2", "carry": 0},
+          "r2": {"incoming": 38, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "two-series-do-not-mix",
+      "members": [
+        {"round_id": "a", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 40, "rollover_pct": 0},
+        {"round_id": "b", "series_key": "DOther|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 70, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {"DTest|pup": 40, "DOther|pup": 70},
+        "rounds": {
+          "a": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 40, "disposition": "rolled_unwon", "next": null, "carry": 40},
+          "b": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 70, "disposition": "rolled_unwon", "next": null, "carry": 70}
+        }
+      }
+    },
+    {
+      "id": "round-id-orders-same-height",
+      "members": [
+        {"round_id": "b", "series_key": "DTest|pup", "launch_height": 5, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0},
+        {"round_id": "a", "series_key": "DTest|pup", "launch_height": 5, "fate": "unwon", "prize_pool_koinu": 10, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "a": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 10, "disposition": "rolled_unwon", "next": "b", "carry": 0},
+          "b": {"incoming": 10, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "launch-height-beats-round-id",
+      "members": [
+        {"round_id": "a", "series_key": "DTest|pup", "launch_height": 2, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0},
+        {"round_id": "b", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 10, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "b": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 10, "disposition": "rolled_unwon", "next": "a", "carry": 0},
+          "a": {"incoming": 10, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "invalid-is-not-a-sink",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 10, "rollover_pct": 0},
+        {"round_id": "bad", "series_key": "DTest|pup", "launch_height": 2, "fate": "excluded", "prize_pool_koinu": 999, "rollover_pct": 0},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 3, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 10, "disposition": "rolled_unwon", "next": "r2", "carry": 0},
+          "r2": {"incoming": 10, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "overflow-does-not-absorb",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 10, "rollover_pct": 0},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "overflow", "prize_pool_koinu": 0, "rollover_pct": 0},
+        {"round_id": "r3", "series_key": "DTest|pup", "launch_height": 3, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 10, "disposition": "rolled_unwon", "next": "r2", "carry": 0},
+          "r2": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 0, "disposition": "overflow", "next": "r3", "carry": 0},
+          "r3": {"incoming": 10, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "unwon-passes-incoming-through",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "unwon", "prize_pool_koinu": 40, "rollover_pct": 0},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "unwon", "prize_pool_koinu": 10, "rollover_pct": 0},
+        {"round_id": "r3", "series_key": "DTest|pup", "launch_height": 3, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 40, "disposition": "rolled_unwon", "next": "r2", "carry": 0},
+          "r2": {"incoming": 40, "payable": null, "reserve": 0, "rolled": 50, "disposition": "rolled_unwon", "next": "r3", "carry": 0},
+          "r3": {"incoming": 50, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "frozen-shortfall-rolls",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "payable", "prize_pool_koinu": 100, "rollover_pct": 0, "paid_koinu": 40},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": 40, "reserve": 0, "rolled": 60, "disposition": "payable", "next": "r2", "carry": 0},
+          "r2": {"incoming": 60, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "burned-dust-is-included",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "burned", "prize_pool_koinu": 1, "rollover_pct": 50}
+      ],
+      "expect": {
+        "carry": {"DTest|pup": 1},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 1, "disposition": "rolled_burned", "next": null, "carry": 1}
+        }
+      }
+    },
+    {
+      "id": "payable-dust-is-not-a-destination",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "payable", "prize_pool_koinu": 1, "rollover_pct": 50}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": 0, "reserve": 0, "rolled": 0, "disposition": "payable", "next": null, "carry": 0}
+        }
+      }
+    },
+    {
+      "id": "scheduled-only-moves-the-slice",
+      "members": [
+        {"round_id": "r1", "series_key": "DTest|pup", "launch_height": 1, "fate": "scheduled_only", "prize_pool_koinu": 100, "rollover_pct": 20},
+        {"round_id": "r2", "series_key": "DTest|pup", "launch_height": 2, "fate": "pending", "prize_pool_koinu": 0, "rollover_pct": 0}
+      ],
+      "expect": {
+        "carry": {},
+        "rounds": {
+          "r1": {"incoming": 0, "payable": null, "reserve": 0, "rolled": 20, "disposition": "scheduled_rollover", "next": "r2", "carry": 0},
+          "r2": {"incoming": 20, "payable": null, "reserve": 0, "rolled": 0, "disposition": "awaiting_round", "next": null, "carry": 0}
+        }
+      }
+    }
+  ]
+}
