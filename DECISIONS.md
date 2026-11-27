@@ -60,7 +60,7 @@ If the indexer is what recomputes the draw, and the operator is who sends the DO
 
 It is for a claim someone can gift or sell before the draw. The payee moves with the coin, and the house cannot quietly pay the original buyer after that. That feature is real. It does not make the prize trustless, and it only earns its UTXO if people actually pass tickets around.
 
-They were not going to. A ÐLotto ticket is a pick-set for one round that ends in an hour or a week. Nobody was going to list it, gift it, or build a market in it. The transfer story was a reason we liked, not a thing players were going to do. Once that is admitted, the inscription is a postage output with no second life.
+They were not going to. Before the draw nobody knows if the ticket wins, so there is nothing to price and no reason to sell it. After the draw the round is over and the payee is already fixed. A gift is the same empty case: a pick-set for one round that ends in an hour or a week, handed to someone who could have bought their own. The transfer story was a feature we liked. A better carrier and a better seed outrank a feature with no moment in which anyone would use it. Once that is admitted, the inscription is a postage output with no second life.
 
 That output then sits in the wallet as 0.001 DOGE until someone remembers to burn it. Wallets that do not burn fill up with dead tickets. The burn league was the incentive to clean them up, which means the draft mints objects so that a later `OP_RETURN` can destroy them. The `OP_RETURN` was already the right tool. It belongs on the entry, not on the cleanup.
 
@@ -121,7 +121,7 @@ nowon's ceiling exists so a pot cannot grow past the cost of influencing the see
 ### What we do not do
 
 - We do not inscribe the entry. A Doginal minted after the fact can be a receipt or a collectible. It is not the ticket, and holding it does not change the payee.
-- We do not pay "the current holder." There is no ticket output to gift or sell. That market was the reason to mint one, and it was not going to exist. The payee is the buying key.
+- We do not pay "the current holder." There is no ticket output to gift or sell. Selling before the draw means selling a ticket that might be worth nothing, and after the draw there is nothing left to sell. The payee is the buying key. A cleaner chain log beats that unused feature.
 - We do not score Burners League by minting tickets and asking people to burn them. That was the junk drawer. A league can come back as its own object later. It is not part of buying a ticket.
 - We do not keep a JSON inscription path beside the `OP_RETURN` for compatibility. Nothing here has a public userbase on the inscription draft. When the fold happens, the draft's wire is replaced.
 
